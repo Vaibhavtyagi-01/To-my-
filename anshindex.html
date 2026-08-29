@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Jaanuuuu ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#09000d;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at 20% 20%,rgba(255,0,100,.18),transparent 25%),
+    radial-gradient(circle at 80% 70%,rgba(140,0,255,.15),transparent 25%);
+    z-index:-2;
+}
+
+/* LOADING SCREEN */
+
+#intro{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:#09000d;
+    z-index:999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:1s;
+}
+
+.envelope{
+    width:260px;
+    height:170px;
+    background:#e91e63;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 0 50px rgba(255,0,100,.6);
+    animation:float 2s infinite alternate;
+}
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    border-left:130px solid transparent;
+    border-right:130px solid transparent;
+    border-top:90px solid #ff5b91;
+    transform-origin:top;
+    transition:.7s;
+}
+
+.envelope:hover:before{
+    transform:rotateX(180deg);
+}
+
+.letter{
+    position:absolute;
+    background:white;
+    color:#222;
+    width:210px;
+    height:120px;
+    left:25px;
+    top:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:15px;
+    font-weight:bold;
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(-10px);
+    }
+
+    to{
+        transform:translateY(10px);
+    }
+
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+}
+
+.hero h1{
+    font-size:clamp(50px,9vw,110px);
+    background:linear-gradient(90deg,#ff0066,#ff8fba,#b84dff);
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+    from{
+        filter:drop-shadow(0 0 5px #ff0066);
+    }
+
+    to{
+        filter:drop-shadow(0 0 30px #ff00aa);
+    }
+
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+    color:#ccc;
+    max-width:650px;
+    line-height:1.7;
+}
+
+.btn{
+    margin-top:30px;
+    padding:16px 32px;
+    border:none;
+    border-radius:50px;
+    font-size:17px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(45deg,#ff0055,#9c27ff);
+    transition:.3s;
+    box-shadow:0 0 25px #ff005577;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 45px #ff0055;
+}
+
+/* SECTION */
+
+section{
+    padding:100px 8%;
+    text-align:center;
+}
+
+h2{
+    font-size:45px;
+    margin-bottom:20px;
+    color:#ff6b9d;
+}
+
+/* LOVE CARDS */
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.card{
+    width:280px;
+    min-height:240px;
+    padding:30px;
+    border-radius:25px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    transition:.4s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-15px) rotate(2deg);
+    background:rgba(255,0,100,.12);
+    box-shadow:0 20px 50px rgba(255,0,100,.25);
+}
+
+.emoji{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#ff8ab5;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#bbb;
+    line-height:1.6;
+}
+
+/* NAUGHTY MODE */
+
+.naughty{
+    max-width:750px;
+    margin:auto;
+    padding:50px 30px;
+    border-radius:35px;
+    background:linear-gradient(135deg,
+    rgba(255,0,90,.15),
+    rgba(130,0,255,.15));
+
+    border:1px solid rgba(255,0,100,.4);
+}
+
+#naughtyMessage{
+    display:none;
+    margin-top:30px;
+    font-size:22px;
+    line-height:1.8;
+    color:#ffb3cc;
+}
+
+/* PHOTO GALLERY */
+
+.upload{
+    border:2px dashed #ff4d88;
+    padding:40px;
+    border-radius:25px;
+    max-width:600px;
+    margin:auto;
+}
+
+input{
+    display:none;
+}
+
+label{
+    display:inline-block;
+    padding:15px 30px;
+    background:#ff3f7f;
+    border-radius:50px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:50px;
+}
+
+.photo{
+    height:300px;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.photo:hover img{
+    transform:scale(1.15);
+}
+
+/* KISS BUTTON */
+
+.kiss-area{
+    padding:70px 20px;
+}
+
+#kiss{
+    font-size:80px;
+    cursor:pointer;
+    display:inline-block;
+    animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.25);
+    }
+
+}
+
+/* YES / NO */
+
+.question-box{
+    max-width:650px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.answer-buttons{
+    margin-top:35px;
+    position:relative;
+    height:100px;
+}
+
+.yes{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff0055;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.no{
+    position:absolute;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#444;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* FLOATING HEART */
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    pointer-events:none;
+    animation:rise linear forwards;
+    z-index:10;
+}
+
+@keyframes rise{
+
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+/* SURPRISE */
+
+#surprise{
+    display:none;
+    margin-top:30px;
+    font-size:25px;
+    color:#ff9ac2;
+    animation:pop .6s;
+}
+
+@keyframes pop{
+
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+footer{
+    padding:30px;
+    text-align:center;
+    color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- INTRO -->
+
+<div id="intro">
+
+    <div class="envelope" onclick="openLetter()">
+
+        <div class="letter">
+            💌 Click Me...<br>
+            This is from your's Treebbbyyy🌴💋❤️
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>Hey my Boniii 😏❤️</h1>
+
+<p>
+
+Welcome to a little place that belongs only to us...
+
+<br><br>
+
+Cute memories, stupid conversations,
+dangerous levels of missing you...
+
+<br><br>
+
+And maybe... a few things I'm not supposed
+to say out loud. 😈
+
+<br><br>
+
+I luvvv youu sm jaanuu 💋🧿🫂
+
+</p>
+
+<button class="btn"
+onclick="document.getElementById('love').scrollIntoView()">
+
+Enter Our Little World 💕
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- LOVE SECTION -->
+
+<section id="love">
+
+<h2>Why You're My Favorite Problem 😌❤️</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="emoji">🥰</div>
+
+<h3>That Smile</h3>
+
+<p>
+
+Your smile is honestly unfair.
+One look and suddenly I forget
+what I was even doing.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="emoji">😏</div>
+
+<h3>Your Dangerous Side</h3>
+
+<p>
+
+You act all innocent sometimes...
+
+but we both know that's not
+the full story. 😈
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="emoji">❤️‍🔥</div>
+
+<h3>Us Together</h3>
+
+<p>
+
+Some people bring peace...
+
+You bring peace,
+chaos,
+and a little bit of trouble.
+
+Perfect combination. 😌
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- NAUGHTY MODE -->
+
+<section>
+
+<div class="naughty">
+
+<h2>⚠️ Naughty Mode</h2>
+
+<p>
+
+This section may contain
+dangerous levels of flirting. 😏
+
+</p>
+
+<button class="btn" onclick="naughtyMode()">
+
+Turn It On 😈
+
+</button>
+
+
+<div id="naughtyMessage">
+
+Okay... you really pressed it. 😏
+
+<br><br>
+
+So here's the truth...
+
+<br>
+
+Sometimes I see your message and smile.
+
+Sometimes I see your photo and stare.
+
+<br><br>
+
+And sometimes...
+
+let's just say my imagination
+starts working overtime. 😈❤️‍🔥
+
+<br><br>
+
+<strong>
+
+You have absolutely no idea
+how distracting you can be. 😏
+
+</strong>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PHOTOS -->
+
+
+<section class="memories-section">
+
+    <h2>Our Memories 📸❤️</h2>
+
+    <p class="memories-subtitle">
+       Our cutest and most unforgettable moments here. 💕
+    </p>
+
+    <div class="gallery">
+
+        <div class="memory-card">
+            <img src="image/call.jpeg" alt="Our Memory"
+                 onclick="openPhoto(this.src)">
+        </div>
+
+        <div class="memory-card">
+            <img src="image/clg.jpeg" alt="Our Memory"
+                 onclick="openPhoto(this.src)">
+        </div>
+
+        <div class="memory-card">
+            <img src="image/p.jpeg" alt="Our Memory"
+                 onclick="openPhoto(this.src)">
+        </div>
+
+        <div class="memory-card">
+            <img src="image/s.jpeg" alt="Our Memory"
+                 onclick="openPhoto(this.src)">
+        </div>
+
+        <div class="memory-card">
+            <img src="image/s1.jpeg" alt="Our Memory"
+                 onclick="openPhoto(this.src)">
+        </div>
+
+        <div class="memory-card">
+            <img src="image/ss.jpeg" alt="Our Memory"
+                 onclick="openPhoto(this.src)">
+        </div>
+
+        <div class="memory-card">
+            <img src="image/together 1.jpeg" alt="Our Memory"
+                 onclick="openPhoto(this.src)">
+        </div>
+
+        <div class="memory-card">
+            <img src="image/together.jpeg" alt="Our Memory"
+                 onclick="openPhoto(this.src)">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Full Screen Photo -->
+<div id="photoViewer" class="photo-viewer" onclick="closePhoto()">
+
+    <span class="close-photo">&times;</span>
+
+    <img id="fullPhoto" src="" alt="Full Memory"
+         onclick="event.stopPropagation()">
+
+</div>
+
+
+<style>
+
+.memories-section {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.memories-section h2 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.memories-subtitle {
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+
+/* Gallery */
+
+.gallery {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 22px;
+}
+
+
+/* Photo */
+
+.memory-card {
+    height: 280px;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+
+    background: #151515;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.35);
+
+    transition: 0.4s ease;
+}
+
+.memory-card img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: 0.5s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-8px);
+}
+
+.memory-card:hover img {
+    transform: scale(1.08);
+}
+
+
+/* FULL SCREEN VIEWER */
+
+.photo-viewer {
+
+    display: none;
+
+    position: fixed;
+
+    z-index: 9999;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.92);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    backdrop-filter: blur(8px);
+
+    animation: fadeIn 0.3s ease;
+}
+
+
+/* Full Image */
+
+.photo-viewer img {
+
+    max-width: 95%;
+    max-height: 90vh;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 50px rgba(255,255,255,0.15);
+
+    animation: zoomIn 0.3s ease;
+}
+
+
+/* Close Button */
+
+.close-photo {
+
+    position: absolute;
+
+    top: 20px;
+    right: 30px;
+
+    font-size: 45px;
+
+    color: white;
+
+    cursor: pointer;
+
+    line-height: 1;
+
+    transition: 0.3s;
+}
+
+.close-photo:hover {
+    transform: rotate(90deg);
+    color: #ff69b4;
+}
+
+
+/* Animations */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes zoomIn {
+
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .memories-section h2 {
+        font-size: 30px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .memory-card {
+        height: 210px;
+        border-radius: 15px;
+    }
+
+    .close-photo {
+        top: 15px;
+        right: 20px;
+        font-size: 40px;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+function openPhoto(src) {
+
+    const viewer = document.getElementById("photoViewer");
+    const image = document.getElementById("fullPhoto");
+
+    image.src = src;
+
+    viewer.style.display = "flex";
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function closePhoto() {
+
+    const viewer = document.getElementById("photoViewer");
+
+    viewer.style.display = "none";
+
+    document.body.style.overflow = "auto";
+}
+
+
+/* ESC se close */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closePhoto();
+    }
+
+});
+
+</script>
+
+
+
+
+
+<!-- KISS -->
+
+<section class="kiss-area">
+
+<h2>A Kiss Just For You 💋
+
+</h2>
+
+<p style="color:#aaa">
+Sending you a little kiss… straight from my heart. ❤️😘
+Tap on it 
+
+<br><br>
+
+I luvvv youu sm jaanuu 💋🧿🫂
+
+</p>
+
+<div id="kiss"
+onclick="kissExplosion()">
+
+💋
+
+</div>
+
+</section>
+
+
+<!-- QUESTION -->
+
+<section>
+
+<div class="question-box">
+
+<h2>One Important Question 😳</h2>
+
+<p style="font-size:20px;color:#ccc">
+
+Will you continue being
+my favorite person,
+my favorite distraction,
+and my favorite troublemaker? 😏❤️
+
+</p>
+
+
+<div class="answer-buttons">
+
+<button class="yes"
+onclick="yesClicked()">
+
+YES ❤️
+
+</button>
+
+<button class="no"
+id="noBtn"
+onmouseover="moveNo()">
+
+NO 😐
+
+</button>
+
+</div>
+
+
+<div id="surprise">
+
+I KNEW IT 😌❤️
+
+<br><br>
+
+Congratulations...
+
+You are officially stuck with me now. 😏
+
+<br>
+
+No refunds.
+No returns.
+No escape. ❤️‍🔥
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+Made with ❤️ and a little bit of trouble 😈
+
+</footer>
+
+
+<script>
+
+/* OPEN INTRO */
+
+function openLetter(){
+
+    document.getElementById("intro").style.opacity="0";
+
+    setTimeout(function(){
+
+        document.getElementById("intro").style.display="none";
+
+    },1000);
+
+}
+
+
+/* NAUGHTY MODE */
+
+function naughtyMode(){
+
+    document.getElementById("naughtyMessage")
+    .style.display="block";
+
+    loveExplosion();
+
+}
+
+
+/* PHOTO UPLOAD */
+
+const input=document.getElementById("photos");
+
+const gallery=document.getElementById("gallery");
+
+input.addEventListener("change",function(e){
+
+    const files=e.target.files;
+
+    for(let i=0;i<files.length;i++){
+
+        const reader=new FileReader();
+
+        reader.onload=function(event){
+
+            const div=document.createElement("div");
+
+            div.className="photo";
+
+            div.innerHTML=`
+            <img src="${event.target.result}">
+            `;
+
+            gallery.appendChild(div);
+
+        };
+
+        reader.readAsDataURL(files[i]);
+
+    }
+
+});
+
+
+/* FLOATING HEART */
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+
+    const emojis=["❤️","💕","💖","💗","💘"];
+
+    heart.innerHTML=
+    emojis[Math.floor(Math.random()*emojis.length)];
+
+    heart.style.left=
+    Math.random()*100+"vw";
+
+    heart.style.fontSize=
+    (Math.random()*25+20)+"px";
+
+    heart.style.animationDuration=
+    (Math.random()*3+4)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },7000);
+
+}
+
+setInterval(createHeart,700);
+
+
+/* KISS EXPLOSION */
+
+function kissExplosion(){
+
+    for(let i=0;i<30;i++){
+
+        setTimeout(()=>{
+
+            const kiss=document.createElement("div");
+
+            kiss.className="heart";
+
+            kiss.innerHTML="💋";
+
+            kiss.style.left=
+            Math.random()*100+"vw";
+
+            kiss.style.fontSize="35px";
+
+            kiss.style.animationDuration="3s";
+
+            document.body.appendChild(kiss);
+
+            setTimeout(()=>kiss.remove(),3000);
+
+        },i*80);
+
+    }
+
+}
+
+
+/* YES */
+
+function yesClicked(){
+
+    document.getElementById("surprise")
+    .style.display="block";
+
+    for(let i=0;i<80;i++){
+
+        setTimeout(createHeart,i*40);
+
+    }
+
+}
+
+
+/* RUNNING NO BUTTON */
+
+function moveNo(){
+
+    const button=document.getElementById("noBtn");
+
+    const x=Math.random()*300-150;
+
+    const y=Math.random()*100-50;
+
+    button.style.transform=
+    `translate(${x}px,${y}px)`;
+
+}
+
+
+/* LOVE EXPLOSION */
+
+function loveExplosion(){
+
+    for(let i=0;i<40;i++){
+
+        setTimeout(createHeart,i*50);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
